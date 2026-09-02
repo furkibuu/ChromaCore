@@ -17,7 +17,7 @@ ChromaCore, sıkıcı ve klasik Canvas tabanlı kartlardan sıkılan geliştiric
 
 Projenize dahil etmek için terminalde şu komutu çalıştırın:
 
-\`\`\`bash
+\`\`\` bash
 
 npm install chromacore
 
@@ -29,7 +29,7 @@ npm install chromacore
 
 Sunucunuza yeni katılan üyeler için estetik bir karşılama görseli oluşturun.
 
-\`\`\`javascript
+\`\`\` js
 
 import { generateWelcomeCard, closeEngine } from 'chromacore';
 import fs from 'fs';
@@ -62,7 +62,7 @@ createWelcome();
 
 Kullanıcıların sunucudaki ilerlemelerini (XP/Level) neon detaylı bir çubukla gösterin.
 
-\`\`\`javascript
+\`\`\` js
 
 import { generateRankCard, closeEngine } from 'chromacore';
 import fs from 'fs';
@@ -94,7 +94,7 @@ createRank();
 
 ChromaCore'un sunduğu tasarımı kendi botunuzun ruhuna uydurmak çok kolaydır. \`customCSS\` parametresi ile sınırları aşabilirsiniz:
 
-\`\`\`javascript
+\`\`\` js
 
 const buffer = await generateWelcomeCard({
     username: "Anime Sever",
