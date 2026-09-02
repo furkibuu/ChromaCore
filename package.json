@@ -1,0 +1,31 @@
+{
+  "name": "chromacore",
+  "version": "1.0.0",
+  "description": "Modern ve dinamik Discord görsel oluşturma motoru",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build:ts": "tsc",
+    "copy:templates": "cpy src/templates/**/* dist/templates",
+    "build": "npm run clean && npm run build:ts && npm run copy:templates",
+    "prepare": "npm run build"
+  },
+  "author": "Furkan Gören",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "puppeteer": "^22.0.0"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/node": "^20.0.0",
+    "cpy-cli": "^5.0.0",
+    "rimraf": "^5.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
