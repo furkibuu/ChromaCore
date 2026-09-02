@@ -55,14 +55,14 @@ async function getBrowser(): Promise<Browser> {
 async function renderTemplate(templateName: string, data: any, width: number, height: number): Promise<Buffer> {
     let page: Page | null = null;
     try {
-        const templatePath = path.join(__dirname, `../templates/${templateName}/index.ejs`);
-        const html = await ejs.renderFile(templatePath, data);
+const templatePath = path.join(__dirname, `../templates/${templateName}/index.ejs`);
+const html = await ejs.renderFile(templatePath, data) as string; 
 
         const browser = await getBrowser();
         page = await browser.newPage();
         
         await page.setViewport({ width, height });
-        await page.setContent(html, { waitUntil: 'networkidle0', timeout: 15000 });
+        await page.setContent(html, { waitUntil: 'load', timeout: 15000 });
         
         const buffer = await page.screenshot({ type: 'png', omitBackground: true });
         return buffer as Buffer;

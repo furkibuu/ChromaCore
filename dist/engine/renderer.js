@@ -36,7 +36,7 @@ async function renderTemplate(templateName, data, width, height) {
         const browser = await getBrowser();
         page = await browser.newPage();
         await page.setViewport({ width, height });
-        await page.setContent(html, { waitUntil: 'networkidle0', timeout: 15000 });
+        await page.setContent(html, { waitUntil: 'load', timeout: 15000 });
         const buffer = await page.screenshot({ type: 'png', omitBackground: true });
         return buffer;
     }
