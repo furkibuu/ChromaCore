@@ -18,7 +18,7 @@ ChromaCore, sıkıcı ve klasik Canvas tabanlı kartlardan sıkılan geliştiric
 Projenize dahil etmek için terminalde şu komutu çalıştırın:
 
 \`\`\`bash
-npm install @furkibu/chromacore
+npm install chromacore
 \`\`\`
 
 ## 🚀 Hızlı Başlangıç
@@ -28,7 +28,7 @@ npm install @furkibu/chromacore
 Sunucunuza yeni katılan üyeler için estetik bir karşılama görseli oluşturun.
 
 \`\`\`javascript
-import { generateWelcomeCard, closeEngine } from '@furkibu/chromacore';
+import { generateWelcomeCard, closeEngine } from 'chromacore';
 import fs from 'fs';
 
 async function createWelcome() {
@@ -59,7 +59,7 @@ createWelcome();
 Kullanıcıların sunucudaki ilerlemelerini (XP/Level) neon detaylı bir çubukla gösterin.
 
 \`\`\`javascript
-import { generateRankCard, closeEngine } from '@furkibu/chromacore';
+import { generateRankCard, closeEngine } from 'chromacore';
 import fs from 'fs';
 
 async function createRank() {
