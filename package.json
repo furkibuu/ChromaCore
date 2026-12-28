@@ -1,11 +1,13 @@
 {
   "name": "chromacore",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Modern ve dinamik Discord görsel oluşturma motoru",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "clean": "rimraf dist",
