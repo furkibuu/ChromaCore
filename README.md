@@ -1,21 +1,27 @@
+<div align="center">
+
 # ChromaCore
 
-Discord botlari icin HTML/CSS tabanli, modern ve yuksek kaliteli kart ureten TypeScript kutuphanesi. ChromaCore Puppeteer ve EJS kullanarak Welcome ve Rank kartlarini PNG, JPEG veya WebP olarak olusturur.
+**Discord botun için HTML/CSS ile tasarlanmış, yüksek kaliteli kartlar**
 
-## Ozellikler
+[![npm](https://img.shields.io/npm/v/chromacore?color=6366f1)](https://www.npmjs.com/package/chromacore)
+[![lisans](https://img.shields.io/badge/lisans-MIT-22c55e)](LICENSE)
 
-- Welcome ve Rank kartlari
-- Leaderboard, Server Stats, Announcement ve Giveaway kartlari
-- Level Up, Ticket ve Moderation kartlari
-- Full custom HTML/CSS template destegi
-- Dark ve Light tema
-- PNG, JPEG ve WebP cikti
-- 1x, 2x ve 3x resolution scale
-- Durum gostergesi ve XP ilerleme cubugu
-- Google Fonts veya ozel font destegi
-- Ozel arka plan ve custom CSS
-- Ortak Chromium oturumuyla dusuk isletim maliyeti
-- TypeScript API ve calisma zamani dogrulamasi
+[Kurulum](#kurulum) · [Hızlı Başlangıç](#hızlı-başlangıç) · [Kart Türleri](#kart-türleri) · [Özel Tasarım](#özel-tasarım)
+
+</div>
+
+---
+
+ChromaCore, **Puppeteer** ve **EJS** kullanarak hoş geldin, rank ve daha birçok kartı **PNG, JPEG veya WebP** olarak üretir. TypeScript ile yazılmıştır.
+
+## Özellikler
+
+- **9 hazır kart:** Welcome, Rank, Leaderboard, Server Stats, Announcement, Giveaway, Level Up, Ticket ve Moderation
+- **Tam özgürlük:** kendi HTML/CSS şablonunla istediğin kartı üret
+- **Kişiselleştirme:** koyu/açık tema, özel arka plan, font ve CSS
+- **Net çıktı:** 1x, 2x ve 3x çözünürlük
+- **Hafif çalışma:** tüm kartlar tek bir Chromium oturumunu paylaşır
 
 ## Kurulum
 
@@ -23,88 +29,209 @@ Discord botlari icin HTML/CSS tabanli, modern ve yuksek kaliteli kart ureten Typ
 npm install chromacore
 ```
 
-ChromaCore Chrome/Chromium arar. Ortamda uygun bir tarayici yoksa Puppeteer'nin indirildigi Chromium kullanilir.
-
-Belirli bir Chromium/Chrome binary'si kullanmak icin:
+Windows'ta yüklü Chrome veya Edge otomatik bulunur. Bulunamazsa Puppeteer'ın indirdiği Chromium kullanılır. Farklı bir tarayıcı için `CHROMACORE_EXECUTABLE_PATH` değişkenini ayarla:
 
 ```bash
-CHROMACORE_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe" node app.js
+# Linux / macOS
+CHROMACORE_EXECUTABLE_PATH="/usr/bin/chromium" node app.js
 ```
 
-## Hizli Baslangic
+```powershell
+# Windows (PowerShell)
+$env:CHROMACORE_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"; node app.js
+```
+
+> Varsayılan arka planlar ve fontlar internetten yüklenir.
+
+## Hızlı Başlangıç
 
 ```ts
 import fs from 'node:fs/promises';
-import {
-    generateWelcomeCard,
-    generateRankCard,
-    closeEngine
-} from 'chromacore';
+import { generateWelcomeCard, generateRankCard, closeEngine } from 'chromacore';
+
+const avatar = 'https://cdn.discordapp.com/embed/avatars/0.png';
 
 const welcome = await generateWelcomeCard({
     username: 'Furkan',
-    avatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
-    title: 'SUNUCUYA HOS GELDIN',
-    message: 'Macera burada basliyor.',
+    avatar,
     memberCount: 1542,
-    theme: 'dark',
-    backgroundImage: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809',
-    format: 'png',
     scaleFactor: 2
 });
-
 await fs.writeFile('welcome.png', welcome);
 
 const rank = await generateRankCard({
     username: 'Furkan',
-    avatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
+    avatar,
     currentXp: 850,
     requiredXp: 1000,
     level: 15,
     rank: 3,
-    status: 'online',
-    theme: 'dark',
     accentColor: '#6366f1',
     format: 'jpeg',
     quality: 92
 });
-
 await fs.writeFile('rank.jpg', rank);
+
 await closeEngine();
 ```
 
-## WelcomeCardOptions
+Her fonksiyon bir `Buffer` döndürür; discord.js ile doğrudan gönderebilirsin:
 
-| Parametre | Tip | Varsayilan | Aciklama |
+```ts
+await channel.send({ files: [{ attachment: welcome, name: 'welcome.png' }] });
+```
+
+## Ortak Seçenekler
+
+Tüm kartlarda kullanılabilir:
+
+| Seçenek | Tip | Varsayılan | Açıklama |
 |---|---|---|---|
-| `username` | `string` | - | Zorunlu kullanici adi |
-| `avatar` | `string` | - | Zorunlu avatar URL'si |
-| `title` | `string` | `HOS GELDIN` | Kart ust basligi |
-| `message` | `string` | Dinamik mesaj | Kart alt metni |
-| `memberCount` | `number` | - | Uyelik sayisi |
-| `theme` | `dark \| light` | `dark` | Kart temasi |
-| `backgroundImage` | `string` | Yerel varsayilan resim | Arka plan URL'si |
-| `customCSS` | `string` | - | Karteki secicilere uygulanacak CSS |
-| `customFontUrl` | `string` | - | Harici font stil URL'si |
+| `format` | `'png' \| 'jpeg' \| 'webp'` | `'png'` | Çıktı formatı |
+| `quality` | `number` | `90` | JPEG/WebP kalitesi (1-100) |
+| `scaleFactor` | `1 \| 2 \| 3` | `1` | Çözünürlük çarpanı |
+| `customFontUrl` | `string` | - | Harici font stil dosyası |
+
+Özel şablon dışındaki tüm kartlarda ayrıca:
+
+| Seçenek | Tip | Varsayılan | Açıklama |
+|---|---|---|---|
+| `theme` | `'dark' \| 'light'` | `'dark'` | Kart teması |
+| `backgroundImage` | `string` | Karta özel görsel | Arka plan URL'si |
 | `fontFamily` | `string` | `Inter` | CSS font ailesi |
-| `format` | `png \| jpeg \| webp` | `png` | Cikti format |
-| `quality` | `number` | `90` | JPEG/WebP kalitesi, 1-100 |
-| `scaleFactor` | `number` | `1` | 1, 2 veya 3 |
+| `customCSS` | `string` | - | Ek CSS kuralları |
 
-## RankCardOptions
+`accentColor` (HEX veya RGB/RGBA, varsayılan `#6366f1`) Welcome ve Ticket dışındaki hazır kartlarda kullanılabilir.
 
-Welcome seceneklerinin tamamina ek olarak:
+## Kart Türleri
 
-| Parametre | Tip | Varsayilan | Aciklama |
-|---|---|---|---|
-| `currentXp` | `number` | - | Zorunlu mevcut XP |
-| `requiredXp` | `number` | - | Zorunlu hedef XP; 0 olamaz |
-| `level` | `number` | - | Zorunlu seviye |
-| `rank` | `number` | - | Sunucu siralamasi |
-| `status` | `online \| idle \| dnd \| offline` | `online` | Durum noktasi |
-| `accentColor` | `string` | `#6366f1` | HEX veya RGB/RGBA vurgu rengi |
+**Kalın** yazılan seçenekler zorunludur.
 
-## Ozel Tasarim
+| Fonksiyon | Boyut | Karta özel seçenekler |
+|---|---|---|
+| `generateWelcomeCard` | 800×300 | **`username`**, **`avatar`**, `title`, `message`, `memberCount` |
+| `generateRankCard` | 850×260 | **`username`**, **`avatar`**, **`currentXp`**, **`requiredXp`** (en az 1), **`level`**, `rank`, `status` |
+| `generateLeaderboardCard` | 900×520 | **`entries`**, `title` |
+| `generateServerStatsCard` | 850×400 | **`serverName`**, **`memberCount`**, **`onlineCount`**, **`channelCount`**, **`roleCount`**, `botCount`, `serverIcon` |
+| `generateAnnouncementCard` | 900×500 | **`title`**, **`message`**, `author`, `authorAvatar`, `badge` |
+| `generateGiveawayCard` | 900×500 | **`title`**, **`prize`**, `description`, `host`, `hostAvatar`, `winnerCount`, `entrants`, `endsAt` |
+| `generateLevelUpCard` | 800×300 | **`username`**, **`avatar`**, **`level`**, `previousLevel`, `message` |
+| `generateTicketCard` | 900×450 | **`ticketId`**, **`username`**, **`subject`**, `avatar`, `reason`, `status`, `openedAt`, `staffName` |
+| `generateModerationCard` | 900×420 | **`username`**, **`moderator`**, **`action`**, **`reason`**, `avatar`, `duration`, `caseId`, `timestamp` |
+
+- Rank `status`: `online`, `idle`, `dnd`, `offline`
+- Ticket `status`: `open`, `pending`, `closed`
+- Moderation `action`: `ban`, `kick`, `mute`, `warn`, `timeout`, `unban`
+
+## Örnekler
+
+<details>
+<summary><b>Leaderboard</b></summary>
+
+```ts
+await generateLeaderboardCard({
+    title: 'HAFTANIN LİDERLERİ',
+    entries: [
+        { username: 'Furkan', avatar: 'https://example.com/a.png', xp: 9800, level: 42 },
+        { username: 'Aiko', avatar: 'https://example.com/b.png', xp: 8600, level: 39 }
+    ],
+    accentColor: '#8b5cf6'
+});
+```
+
+Varsayılan tasarıma en iyi 5 kişiye kadar liste sığar.
+</details>
+
+<details>
+<summary><b>Server Stats</b></summary>
+
+```ts
+await generateServerStatsCard({
+    serverName: 'Aiko Development',
+    memberCount: 1542,
+    onlineCount: 328,
+    channelCount: 46,
+    roleCount: 18,
+    botCount: 5
+});
+```
+</details>
+
+<details>
+<summary><b>Announcement</b></summary>
+
+```ts
+await generateAnnouncementCard({
+    title: 'Yeni Bakım',
+    message: 'Sunucularımız bugün 22:00\'de yenilenecek.',
+    author: 'Furkan',
+    badge: 'DUYURU'
+});
+```
+</details>
+
+<details>
+<summary><b>Giveaway</b></summary>
+
+```ts
+await generateGiveawayCard({
+    title: 'ÇEKİLİŞ',
+    prize: 'Discord Nitro',
+    host: 'Aiko',
+    winnerCount: 2,
+    entrants: 124,
+    endsAt: '31 Aralık'
+});
+```
+</details>
+
+<details>
+<summary><b>Level Up</b></summary>
+
+```ts
+await generateLevelUpCard({
+    username: 'Furkan',
+    avatar: 'https://example.com/avatar.png',
+    previousLevel: 14,
+    level: 15,
+    accentColor: '#22c55e'
+});
+```
+</details>
+
+<details>
+<summary><b>Ticket</b></summary>
+
+```ts
+await generateTicketCard({
+    ticketId: 'TCK-1042',
+    username: 'Furkan',
+    subject: 'Destek Talebi',
+    reason: 'Bot kurulumunda yardım gerekiyor.',
+    status: 'open',
+    staffName: 'Aiko'
+});
+```
+</details>
+
+<details>
+<summary><b>Moderation</b></summary>
+
+```ts
+await generateModerationCard({
+    username: 'Kullanıcı',
+    moderator: 'Furkan',
+    action: 'timeout',
+    reason: 'Kurallara aykırı davranış',
+    duration: '24 saat',
+    caseId: 42
+});
+```
+</details>
+
+## Özel Tasarım
+
+### Hazır kartı CSS ile değiştir
 
 ```ts
 await generateWelcomeCard({
@@ -122,121 +249,38 @@ await generateWelcomeCard({
 });
 ```
 
-## Ek Kart Modulleri
+> `.glass-card` Welcome ve Rank kartlarında bulunur; diğer hazır kartlarda ana kutu `.card` sınıfıdır.
 
-### Leaderboard
-
-```ts
-await generateLeaderboardCard({
-    title: 'HAFTANIN LIDERLERI',
-    entries: [
-        { username: 'Furkan', avatar: 'https://example.com/a.png', xp: 9800, level: 42 },
-        { username: 'Aiko', avatar: 'https://example.com/b.png', xp: 8600, level: 39 }
-    ],
-    accentColor: '#8b5cf6'
-});
-```
-
-### Server Stats
-
-```ts
-await generateServerStatsCard({
-    serverName: 'Aiko Development',
-    memberCount: 1542,
-    onlineCount: 328,
-    channelCount: 46,
-    roleCount: 18,
-    botCount: 5
-});
-```
-
-### Announcement
-
-```ts
-await generateAnnouncementCard({
-    title: 'Yeni Bakim',
-    message: 'Sunucularimiz bugun 22:00 saatinde yenilenecek.',
-    author: 'Furkan',
-    badge: 'DUYURU'
-});
-```
-
-### Giveaway
-
-```ts
-await generateGiveawayCard({
-    title: 'CEKILIS',
-    prize: 'Discord Nitro',
-    host: 'Aiko',
-    winnerCount: 2,
-    entrants: 124,
-    endsAt: '31 Aralik'
-});
-```
-
-### Level Up
-
-```ts
-await generateLevelUpCard({
-    username: 'Furkan',
-    avatar: 'https://example.com/avatar.png',
-    previousLevel: 14,
-    level: 15,
-    accentColor: '#22c55e'
-});
-```
-
-### Ticket
-
-```ts
-await generateTicketCard({
-    ticketId: 'TCK-1042',
-    username: 'Furkan',
-    subject: 'Destek Talebi',
-    reason: 'Bot kurulumunda yardim gerekiyor.',
-    status: 'open',
-    staffName: 'Aiko'
-});
-```
-
-### Moderation
-
-```ts
-await generateModerationCard({
-    username: 'Kullanici',
-    moderator: 'Furkan',
-    action: 'timeout',
-    reason: 'Kurallara aykiri davranis',
-    duration: '24 saat',
-    caseId: 42
-});
-```
-
-### Custom HTML Template
+### Kendi şablonunu kullan
 
 ```ts
 await generateCustomTemplate({
-    html: '<main><h1>Ozel Kart</h1></main>',
-    css: 'main { font: 900 60px Inter; color: white; padding: 80px; }',
+    html: '<main><h1>Özel Kart</h1></main>',
+    css: 'main { font: 900 60px sans-serif; color: white; padding: 80px; }',
     width: 900,
     height: 500,
-    format: 'png'
+    backgroundColor: '#111827'
 });
 ```
 
-## Motor Yasam Dongusu
+`width` ve `height` 200 ile 3840 arasında tam sayı olmalıdır.
 
-Chromium ilk kart olusturma isteginde baslatilir ve tum kartlar tarafindan ortak kullanilir. Kapanis:
+> **Güvenlik:** `html`, `css` ve `customCSS` filtrelenmeden işlenir. Bu alanlara Discord kullanıcılarından gelen metni doğrudan koyma.
+
+## Motoru Kapatma
+
+Chromium ilk kartta başlar ve açık kalır. Bot kapanırken kapat:
 
 ```ts
-await closeEngine();
+process.on('SIGINT', async () => {
+    await closeEngine();
+    process.exit(0);
+});
 ```
 
-Discord botunda `process.on('SIGINT'...)`, `SIGTERM` veya shutdown akisinin sonunda bu fonksiyonun cagrilmasi onerilir.
+## Hata Yönetimi
 
-## Hata Yonetimi
-
-Gecersiz zorunlu alanlar, XP degerleri, format ve quality secenekleri icin acik `TypeError`/`RangeError` hatasi doner. Render hatalari template adini iceren bir `ChromaCore Error` ile sarilir.
+Geçersiz değerlerde `TypeError` veya `RangeError`, çizim sırasındaki sorunlarda şablon adını içeren `ChromaCore Error` fırlatılır.
 
 ```ts
 try {
@@ -246,15 +290,15 @@ try {
 }
 ```
 
-## Gelistirme
+## Geliştirme
 
 ```bash
 npm install
 npm run build
 ```
 
-Derleme sonucu `dist/` klasorune cikar. Template dosyalari derleme sonunda otomatik olarak kopyalanir.
+Çıktı `dist/` klasörüne yazılır, şablonlar otomatik kopyalanır.
 
 ## Lisans
 
-MIT License. Ayrintilar icin [LICENSE](LICENSE) dosyasina bakin.
+[MIT](LICENSE) © Furkan Gören
